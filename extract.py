@@ -97,12 +97,15 @@ try:
             results.append([file_name, version_text])
 
     # ---------------- Filter by keywords only ----------------
-    pattern_keywords = re.compile(r"(Driver|Intel|Wi-Fi|audio|graphics|bluetooth)", re.IGNORECASE)
+   # Whole-word patterns
+    intel_re = re.compile(r"\bIntel\b", re.IGNORECASE)
+    others_re = re.compile(r"\b(Driver|Wi-Fi|audio|graphics|bluetooth)\b", re.IGNORECASE)
 
-    filtered_results = [
-        [fname, ver] for fname, ver in results
-        if pattern_keywords.search(fname)
-    ]
+    filtered_results = []
+    for fname, ver in results:
+    # Only keep rows that have Intel AND at least one of the other keywords
+        if intel_re.search(fname) and others_re.search(fname):
+            filtered_results.append([fname, ver])
 
     # ---------------- Print filtered filenames ----------------
     print("Filtered filenames:")
