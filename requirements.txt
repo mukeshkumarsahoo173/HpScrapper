@@ -1,0 +1,6 @@
+selenium==4.23.1
+webdriver-manager==4.0.1
+beautifulsoup4==4.12.3
+lxml==5.2.2         
+
+URL = "https://support.hp.com/in-en/drivers/hp-elitebook-650-15.6-inch-g10-notebook-pc/model/2101595175?sku=8X9A0ESR"
